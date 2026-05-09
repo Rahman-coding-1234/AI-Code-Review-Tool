@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Code Review Tool</title>
+</head>
+
+<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;">
+
+<h1>🔥 AI Code Review Tool</h1>
+
+<textarea id="code" rows="15" cols="80"></textarea>
+<br><br>
+
+<button onclick="reviewCode()">Review Code</button>
+
+<div id="result"></div>
+
+<script>
+
+async function reviewCode(){
+
+    let code = document.getElementById("code").value;
+
+    let response = await fetch("/review", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body: JSON.stringify({code:code})
+    });
+
+    let data = await response.json();
+
+    document.getElementById("result").innerHTML = `
+        <h2>Score: ${data.score}</h2>
+        <p>${data.issues.join("<br>")}</p>
+        <p>${data.suggestion}</p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
